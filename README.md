@@ -1,0 +1,10 @@
+# Increment 4A.1 — standalone evidence collector
+Requires Python 3.11+, network access to GitHub/pub.dev, and Android NDK llvm-readelf for ELF inspection. No Flutter project is created. Run from a clean directory; output must not already exist.
+
+Windows: `powershell -ExecutionPolicy Bypass -File .\run.ps1 -ReadElf 'C:\path\to\llvm-readelf.exe'`.
+macOS: `python3 verify.py --out evidence --readelf /path/to/llvm-readelf`.
+Copy the package contents to a repository root to run the included manually dispatched workflow. macos-15 is a candidate, not an approved pinned runner. Actions tags are not immutable pins. Install/locate Python 3.11+ and LLVM if absent. Flutter and Android SDK are not automatically installed; missing inventory is reported. Set PATH to the existing pinned tools before running. No signing secrets needed.
+
+Exit 1 = failed check; 2 = incomplete/manual review; 0 = no recorded failures or open checks (not expected in this collector). CI intentionally reports nonzero for incomplete evidence; upload runs regardless. Never override failure to claim success. Return the entire evidence directory as a ZIP, including results.json, environment, logs, verified package and binaries. Do not execute downloaded native binaries.
+
+Manifest values are transcribed from the approved prior review, not independently verified here. Live release digest comparison and independent byte hashes are separate checks. Embedded digest occurrence is REVIEW, not PASS: reviewer must establish exact filename/target mapping and checksum enforcement from hook-source.json and verified package. Missing digest is BLOCKED, not proof of absence. Inspect ELF class/machine, LOAD alignment and offset congruence, dependencies and Android API metadata; 16K check is only segment alignment, not APK or runtime proof. Inspect Mach-O platform/minos and linkage; no signing or execution. Compare toolchain output with pinned SDK and upstream requirements; inventory alone is not compatibility proof. Missing tools may require a second run. Do not close 4A until independent evidence review. No D32 closure.
